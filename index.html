@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formal Papers Index</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a library catalogue. One sticky query bar, then a dense ruled list of records; no cards. */
+:root {
+  --bg: #fbfbf9; --panel: #f1f2ee; --fg: #1b2420; --muted: #5f6b64; --rule: #dcdfd8;
+  --accent: #0b6b57; --accent-soft: #dcebe5; --warn: #9a4a00; --warn-soft: #f7e6d2;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121715; --panel: #1a211e; --fg: #e6ebe7; --muted: #97a39c; --rule: #2b3531;
+  --accent: #5fc9ae; --accent-soft: #17352d; --warn: #f0a55a; --warn-soft: #3a2a17; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121715; --panel: #1a211e; --fg: #e6ebe7; --muted: #97a39c; --rule: #2b3531;
+  --accent: #5fc9ae; --accent-soft: #17352d; --warn: #f0a55a; --warn-soft: #3a2a17; color-scheme: dark }
+* { box-sizing: border-box }
+html { color-scheme: light dark } body { margin: 0 } [hidden] { display: none !important }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.45 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+h1 { font-family: var(--display); font-weight: 600; font-size: 1.75rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance }
+.lede { color: var(--muted); max-width: 65ch; margin: 8px 0 0 }
+.lede a, .rec a { color: var(--accent) }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  padding-block: 14px 12px; margin-top: 18px; border-bottom: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center }
+.bar input[type=search] { flex: 1 1 260px; min-width: 0; font: inherit; padding: 9px 12px; border: 1px solid var(--rule);
+  border-radius: 6px; background: var(--panel); color: var(--fg) }
+.bar select { font: inherit; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); color: var(--fg); max-width: 100% }
+.bar label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); font-size: 0.9rem }
+.bar :focus-visible, .more:focus-visible, .rec a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.count { flex-basis: 100%; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums }
+.count strong { color: var(--fg); font-weight: 600 }
+ol.list { list-style: none; margin: 0; padding: 0 }
+.rec { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 2px 14px; padding: 11px 0; border-bottom: 1px solid var(--rule) }
+.yr { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums }
+.ttl { font-weight: 500; overflow-wrap: anywhere }
+.ttl a { text-decoration: none; color: var(--fg) }
+.ttl a:hover { color: var(--accent); text-decoration: underline }
+.meta { grid-column: 2; color: var(--muted); font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 2px 12px; min-width: 0 }
+.meta span { overflow-wrap: anywhere; min-width: 0 }
+.id { font-family: var(--mono); font-size: 0.8rem }
+.cls { font-family: var(--mono); font-size: 0.78rem; background: var(--accent-soft); color: var(--accent); padding: 0 6px; border-radius: 3px }
+.ax { grid-column: 2; font-family: var(--mono); font-size: 0.78rem; color: var(--warn); background: var(--warn-soft); padding: 2px 7px; border-radius: 3px; justify-self: start; overflow-wrap: anywhere; max-width: 100% }
+.more { margin: 18px 0 0; font: inherit; font-weight: 500; padding: 9px 16px; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer }
+.more:hover { background: var(--accent-soft) }
+.empty { padding: 28px 0; color: var(--muted) }
+.foot { margin-top: 28px; color: var(--muted); font-size: 0.84rem; max-width: 70ch }
+@media (max-width: 520px) { .rec { grid-template-columns: minmax(0, 1fr) } .yr { padding-top: 0 } .meta, .ax { grid-column: 1 } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>Formal Papers Index</h1>
+  <p class="lede">Every work in the <a href="https://github.com/google-deepmind/formal-papers">google-deepmind/formal-papers</a> period repositories, an unofficial index read from each paper's <span class="id">formalization.yaml</span> on 5 December 2026. The formalizations are AI-generated and the project itself says to expect mistakes.</p>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search title, author or arXiv number" autocomplete="off" aria-label="Search papers">
+    <select id="cls" aria-label="Subject class"><option value="">All subjects</option></select>
+    <select id="yr" aria-label="Year"><option value="">All years</option></select>
+    <label class="chk"><input type="checkbox" id="mega"> Depends on an assumed theorem</label>
+    <div class="count" id="count">Loading the catalogue…</div>
+  </div>
+
+  <ol class="list" id="list"></ol>
+  <div class="empty" id="empty" hidden>No paper matches. Try fewer words, or clear the subject and year.</div>
+  <button class="more" id="more" hidden>Show 200 more</button>
+
+  <p class="foot">Subject is the first arXiv class the paper lists; about a fifth of the entries record none. “Assumed theorem” means the paper's recorded axioms include a PaperLib megatheorem or another non-standard axiom: a result taken from the literature without a Lean proof, or in a few cases an open conjecture such as the Riemann Hypothesis.</p>
+</div>
+
+<script>
+(function () {
+  var PAGE = 200, rows = [], hits = [], shown = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var list = $("list"), count = $("count"), more = $("more"), empty = $("empty");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(n) { return n.toLocaleString("en-GB"); }
+  function render(reset) {
+    if (reset) { list.innerHTML = ""; shown = 0; }
+    var end = Math.min(hits.length, shown + PAGE), html = "";
+    for (var i = shown; i < end; i++) {
+      var r = hits[i], url = "https://github.com/google-deepmind/formal-papers-" + r[4] + "/tree/main/" + r[5];
+      var id = r[5].split("/").pop();
+      html += '<li class="rec"><div class="yr">' + esc(r[3]) + '</div><div class="ttl"><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(r[0]) + '</a></div>' +
+        '<div class="meta">' + (r[1] ? '<span>' + esc(r[1]) + '</span>' : '') + '<span class="id">' + esc(id) + '</span>' + (r[2] ? '<span class="cls">' + esc(r[2]) + '</span>' : '') + '</div>' +
+        (r[6].length ? '<div class="ax">assumes ' + esc(r[6].join(", ")) + '</div>' : '') + '</li>';
+    }
+    list.insertAdjacentHTML("beforeend", html);
+    shown = end;
+    more.hidden = shown >= hits.length;
+    if (!more.hidden) more.textContent = "Show " + Math.min(PAGE, hits.length - shown) + " more";
+    empty.hidden = hits.length > 0;
+    count.innerHTML = "<strong>" + fmt(hits.length) + "</strong> of " + fmt(rows.length) + " papers" + (hits.length > shown ? ", showing the first " + fmt(shown) : "");
+  }
+  function apply() {
+    var words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean), c = $("cls").value, y = $("yr").value, m = $("mega").checked;
+    hits = rows.filter(function (r) {
+      if (c && r[2] !== c) return false;
+      if (y && String(r[3]) !== y) return false;
+      if (m && !r[6].length) return false;
+      for (var i = 0; i < words.length; i++) if (r[7].indexOf(words[i]) < 0) return false;
+      return true;
+    });
+    render(true);
+  }
+  function fill(sel, counts, order) {
+    order.forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = k + " (" + fmt(counts[k]) + ")"; sel.appendChild(o); });
+  }
+  var t;
+  $("q").addEventListener("input", function () { clearTimeout(t); t = setTimeout(apply, 120); });
+  $("cls").addEventListener("change", apply); $("yr").addEventListener("change", apply); $("mega").addEventListener("change", apply);
+  more.addEventListener("click", function () { render(false); });
+  fetch("papers.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+    var cc = {}, yc = {};
+    data.forEach(function (r) { r[7] = (r[0] + " " + r[1] + " " + r[5]).toLowerCase(); if (r[2]) cc[r[2]] = (cc[r[2]] || 0) + 1; yc[r[3]] = (yc[r[3]] || 0) + 1; });
+    rows = data;
+    fill($("cls"), cc, Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; }));
+    fill($("yr"), yc, Object.keys(yc).sort().reverse());
+    apply();
+  }).catch(function () { count.textContent = "The catalogue file could not be loaded. Reload the page to try again."; });
+})();
+</script>
+</body>
+</html>
